@@ -1,0 +1,45 @@
+<source lang="c++">
+#include <iostream>
+#include <string>
+#include <sstream>
+
+#include <virgil/VirgilByteArray.h>
+using virgil::VirgilByteArray;
+
+#include <virgil/service/VirgilCipher.h>
+using virgil::service::VirgilCipher;
+
+#include <virgil/service/data/VirgilKeyPair.h>
+using virgil::service::data::VirgilKeyPair;
+
+#include <virgil/service/stream/VirgilStreamDataSource.h>
+using virgil::service::stream::VirgilStreamDataSource;
+
+#include <virgil/service/stream/VirgilStreamDataSink.h>
+using virgil::service::stream::VirgilStreamDataSink;
+
+int main() {
+    // 1. Generate keypair and protect private key with password (optional).
+    VirgilByteArray password = VIRGIL_BYTE_ARRAY_FROM_STD_STRING(std::string("password"));
+    VirgilKeyPair keyPair = VirgilCipher::generateKeyPair(password);
+    // 2. Create cipher.
+    VirgilCipher cipher;
+    // 3. Prepare input for encryption.
+    std::istream& encryptionInputStream = std::cin;
+    VirgilStreamDataSource encryptionDataSource(encryptionInputStream);
+    // 4. Prepare output for encryption.
+    std::ostringstream encryptionOutputStream;
+    VirgilStreamDataSink encryptionDataSink(encryptionOutputStream);
+    // 5. Encrypt data.
+    VirgilByteArray encryptionKey = cipher.encrypt(encryptionDataSource, encryptionDataSink, keyPair.publicKey());
+    // 6. Prepare input for decryption.
+    std::istringstream decryptionInputStream(encryptionOutputStream.str());
+    VirgilStreamDataSource decryptionDataSource(decryptionInputStream);
+    // 7. Prepare output for decryption.
+    std::ostream& decryptionOutputStream = std::cout;
+    VirgilStreamDataSink decryptionDataSink(decryptionOutputStream);
+    // 8. Decrypt data.
+    cipher.decrypt(decryptionDataSource, decryptionDataSink, encryptionKey, keyPair.privateKey(), password);
+    return 0;
+}
+</source>

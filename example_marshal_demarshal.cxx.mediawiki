@@ -1,0 +1,40 @@
+<source lang="c++">
+#include <iostream>
+
+#include <virgil/VirgilByteArray.h>
+using virgil::VirgilByteArray;
+
+#include <virgil/service/data/VirgilTicket.h>
+using virgil::service::data::VirgilTicket;
+
+#include <virgil/service/data/VirgilUserInfoTicket.h>
+using virgil::service::data::VirgilUserInfoTicket;
+
+#include <virgil/service/data/marshalling/VirgilJsonDataMarshaller.h>
+using virgil::service::data::marshalling::VirgilJsonDataMarshaller;
+
+int main() {
+    // 1. Create any data object.
+    VirgilUserInfoTicket ticket(
+            VIRGIL_BYTE_ARRAY_FROM_STD_STRING(std::string("Jon")),
+            VIRGIL_BYTE_ARRAY_FROM_STD_STRING(std::string("Doe")), 21);
+    // 2. Create appropriate marshaller.
+    VirgilJsonDataMarshaller marshaller;
+    // 3. Marshal data object.
+    VirgilByteArray data = marshaller.marshal(ticket);
+    std::cout << "Marshalled ticket:" << std::endl;
+    std::cout << VIRGIL_BYTE_ARRAY_TO_STD_STRING(data) << std::endl;
+    // 4. Restore data object.
+    VirgilTicket * restoredTicket = marshaller.demarshalTicket(data);
+    VirgilUserInfoTicket& restoredUserInfoTicket = restoredTicket->asUserInfoTicket();
+
+    std::cout << "Demarshalled ticket:" << std::endl;
+    std::cout << VIRGIL_BYTE_ARRAY_TO_STD_STRING(restoredUserInfoTicket.userFirstName()) << std::endl;
+    std::cout << VIRGIL_BYTE_ARRAY_TO_STD_STRING(restoredUserInfoTicket.userLastName()) << std::endl;
+    std::cout << restoredUserInfoTicket.userAge() << std::endl;
+
+    delete restoredTicket;
+
+    return 0;
+}
+</source>

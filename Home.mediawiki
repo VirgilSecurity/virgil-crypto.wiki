@@ -1,0 +1,32 @@
+= Library: virgil =
+
+== Introduction ==
+This is cross-platform library that contains code
+to interact with [http://VirgilSecurity.com VirgilSecurity] infrastructure.
+
+== Library purposes ==
+# Encrypt and decrypt data.
+# Sign and verify data.
+# Work with objects from [http://VirgilSecurity.com VirgilSecurity PKI Service].
+
+== Where library can be used ==
+* on the client-side application;
+* on the server-side application.
+
+== Supported languages and platforms ==
+{|
+! align="left" | Language
+! align="left" | Platfrom
+|-
+| [[C++ implementation|C++]]
+| Any
+|-
+| PHP
+| Unix, Linux, OS X
+|-
+| C#
+| Any that supports .NET platform
+|-
+| AS3
+| Any
+|}

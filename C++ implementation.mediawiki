@@ -1,5 +1,5 @@
 = Build =
-This section describes how to build C++ implementation of the ''virgil'' library in a different environments.
+This section describes how to build virgil C++ library in a different environments.
 
 == Windows / MinGW ==
 

@@ -3,16 +3,18 @@ This section describes how to build virgil C++ library in a different environmen
 
 == Windows / MinGW ==
 
-=== Prerequisite ===
-* Tool [[CMake | http://www.cmake.org/]] (minimum version: 2.8) - accessible in command prompt.
-* Tool [[Git | http://git-scm.com/]] - accessible in command prompt.
-* Toolchain [[MinGW | http://www.mingw.org/]].
+=== Toolchain ===
+* [[CMake | http://www.cmake.org/]] (accessible in command prompt). Minimum version: 2.8.
+* [[Git | http://git-scm.com/]] (accessible in command prompt).
+* [[Python | https://www.python.org/]] (accessible in command prompt). Modules: yaml, argparse. Minimum version: 2.6.
+* [[Patch | http://gnuwin32.sourceforge.net/packages/patch.htm]] (accessible in command prompt). Minimum version: 2.5.9.
+* [[MinGW | http://www.mingw.org/]].
 
 === Build steps ===
 # Open command prompt.
 #: '' Press "Win+R" -> type "cmd" -> press "Enter" ''
 # Clone project.
-#: '' git clone https://github.com/ddain/virgil_lib.git ''
+#: '' git clone https://github.com/VirgilSecurity/virgil.git ''
 # Navigate to the project's folder.
 #: '' cd virgil_lib ''
 # Create folder for the build purposes.
@@ -30,16 +32,18 @@ This section describes how to build virgil C++ library in a different environmen
 
 == Windows / Micosoft Visual Studio ==
 
-=== Prerequisite ===
-* Tool [[CMake | http://www.cmake.org/]] (minimum version 2.8) - accessible in command prompt.
-* Tool [[Git | http://git-scm.com/]] - accessible in command prompt.
-* IDE [[Microsoft Visual Studio | http://www.visualstudio.com]] (minimum version: MSVC 2008).
+=== Toolchain ===
+* [[CMake | http://www.cmake.org/]] (accessible in command prompt). Minimum version: 2.8.
+* [[Git | http://git-scm.com/]] (accessible in command prompt).
+* [[Python | https://www.python.org/]] (accessible in command prompt). Modules: yaml, argparse. Minimum version: 2.6.
+* [[Patch | http://gnuwin32.sourceforge.net/packages/patch.htm]] (accessible in command prompt). Minimum version: 2.5.9.
+* [[Microsoft Visual Studio | http://www.visualstudio.com]]. Minimum version: MSVC 2008.
 
 === Build steps ===
 # Open folder ''"%MSVC_INSTALL_DIR%\Common7\Tools\Shortcuts"'', where ''"%MSVC_INSTALL_DIR%"'' - path to the installed Micosoft Visual Studio.
 # Run x86 or x64 "Command Prompt".
 # Clone project.
-#: '' git clone https://github.com/ddain/virgil_lib.git ''
+#: '' git clone https://github.com/VirgilSecurity/virgil.git ''
 # Navigate to the project's folder.
 #: '' cd virgil_lib ''
 # Create folder for the build purposes.
@@ -55,14 +59,15 @@ This section describes how to build virgil C++ library in a different environmen
 
 == Unix-like OS / default compiler ==
 
-=== Prerequisite ===
-* Tool [[CMake | http://www.cmake.org/]] (minimum version 2.8) - accessible in command prompt.
-* Tool [[Git | http://git-scm.com/]] - accessible in command prompt.
+=== Toolchain ===
+* [[CMake | http://www.cmake.org/]] (accessible in command prompt). Minimum version: 2.8.
+* [[Git | http://git-scm.com/]] (accessible in command prompt).
+* [[Python | https://www.python.org/]] (accessible in command prompt). Modules: yaml, argparse. Minimum version: 2.6.
 
 === Build steps ===
 # Open terminal.
 # Clone project.
-#: '' git clone https://github.com/ddain/virgil_lib.git ''
+#: '' git clone https://github.com/VirgilSecurity/virgil.git ''
 # Navigate to the project's folder.
 #: '' cd virgil_lib ''
 # Create folder for the build purposes.

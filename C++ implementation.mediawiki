@@ -81,89 +81,28 @@ This section describes how to build virgil C++ library in a different environmen
 # Install library.
 #: '' make install ''
 
-= Usage =
-This section describes common cases of how to use the library.
+= Examples =
+This section contains examples description.
 
 == Key generation ==
-Full example can be found [[example_key_generation.cxx | here]].
-<source lang="c++">
-// 1. Generate keypair and protect private key with password (optional).
-VirgilKeyPair keyPair = VirgilCipher::generateKeyPair(
-        VIRGIL_BYTE_ARRAY_FROM_STD_STRING(std::string("password")));
-// 2. Export public key.
-std::cout << "Public key : " << std::endl;
-std::cout << VIRGIL_BYTE_ARRAY_TO_STD_STRING(keyPair.publicKey()) << std::endl;
-// 3. Export private key.
-std::cout << "Private key: " << std::endl;
-std::cout << VIRGIL_BYTE_ARRAY_TO_STD_STRING(keyPair.privateKey()) << std::endl;
-</source>
+* [[generate_keys | https://github.com/VirgilSecurity/virgil/blob/master/programs/generate_keys.cxx]] - shows how to simply generate public key and private key with default settings.
 
 == Encryption ==
-Full example can be found [[example_encrypt_decrypt.cxx | here]].
-<source lang="c++">
-// 1. Generate keypair and protect private key with password (optional).
-VirgilByteArray password = VIRGIL_BYTE_ARRAY_FROM_STD_STRING(std::string("password"));
-VirgilKeyPair keyPair = VirgilCipher::generateKeyPair(password);
-// 2. Create cipher.
-VirgilCipher cipher;
-// 3. Prepare input for encryption.
-std::istream& encryptionInputStream = std::cin;
-VirgilStreamDataSource encryptionDataSource(encryptionInputStream);
-// 4. Prepare output for encryption.
-std::ostringstream encryptionOutputStream;
-VirgilStreamDataSink encryptionDataSink(encryptionOutputStream);
-// 5. Encrypt data.
-VirgilByteArray encryptionKey = cipher.encrypt(encryptionDataSource, encryptionDataSink, keyPair.publicKey());
-// 6. Prepare input for decryption.
-std::istringstream decryptionInputStream(encryptionOutputStream.str());
-VirgilStreamDataSource decryptionDataSource(decryptionInputStream);
-// 7. Prepare output for decryption.
-std::ostream& decryptionOutputStream = std::cout;
-VirgilStreamDataSink decryptionDataSink(decryptionOutputStream);
-// 8. Decrypt data.
-cipher.decrypt(decryptionDataSource, decryptionDataSink, encryptionKey, keyPair.privateKey(), password);
-</source>
+* [[encrypt | https://github.com/VirgilSecurity/virgil/blob/master/programs/encrypt.cxx]] - shows how to encrypt small amount of data with public key.
+* [[decrypt | https://github.com/VirgilSecurity/virgil/blob/master/programs/decrypt.cxx]] - shows how to decrypt small amount of data with private key.
+* [[password_encrypt | https://github.com/VirgilSecurity/virgil/blob/master/programs/password_encrypt.cxx]] - shows how to encrypt small amount of data with password.
+* [[password_decrypt | https://github.com/VirgilSecurity/virgil/blob/master/programs/password_decrypt.cxx]] - shows how to decrypt small amount of data with password.
+* [[stream_encrypt | https://github.com/VirgilSecurity/virgil/blob/master/programs/stream_encrypt.cxx]] - shows how to encrypt large amount of data with public key.
+* [[stream_decrypt | https://github.com/VirgilSecurity/virgil/blob/master/programs/stream_decrypt.cxx]] - shows how to decrypt large amount of data with private key.
+* [[password_stream_encrypt | https://github.com/VirgilSecurity/virgil/blob/master/programs/password_stream_encrypt.cxx]] - shows how to encrypt large amount of data with password.
+* [[password_stream_decrypt | https://github.com/VirgilSecurity/virgil/blob/master/programs/password_stream_decrypt.cxx]] - shows how to decrypt large amount of data with password.
 
 == Signing ==
-Full example can be found [[example_sign_verify.cxx | here]].
-<source lang="c++">
-// 1. Generate keypair and protect private key with password (optional).
-VirgilByteArray password = VIRGIL_BYTE_ARRAY_FROM_STD_STRING(std::string("password"));
-VirgilKeyPair keyPair = VirgilCipher::generateKeyPair(password);
-// 2. Create / Get certificate id.
-VirgilByteArray signerCertificateId = VIRGIL_BYTE_ARRAY_FROM_STD_STRING(std::string("CERT-1234"));
-// 2. Create signer.
-VirgilSigner signer;
-// 3. Prepare input for signing.
-std::fstream signingInputStream(filePath, std::ios::in | std::ios::binary);
-VirgilStreamDataSource signingDataSource(signingInputStream);
-// 4. Sign data.
-VirgilSign sign = signer.sign(signingDataSource, signerCertificateId, keyPair.privateKey(), password);
-std::cout << "Signed" << std::endl;
-// 5. Prepare input for verifying.
-std::fstream verifyingInputStream(filePath, std::ios::in | std::ios::binary);
-VirgilStreamDataSource verifyingDataSource(verifyingInputStream);
-// 7. Verify data.
-bool verified = signer.verify(verifyingDataSource, sign, keyPair.publicKey());
-std::cout << "Verified: " << (verified ? "YES" : "NO") << std::endl;
-// 8. Release resources.
-signingInputStream.close();
-verifyingInputStream.close();
-</source>
-== Marshalling ==
-Full example can be found [[example_marshal_demarshal.cxx | here]].
-<source lang="c++">
-// 1. Create any data object.
-VirgilUserInfoTicket ticket(
-        VIRGIL_BYTE_ARRAY_FROM_STD_STRING(std::string("Jon")),
-        VIRGIL_BYTE_ARRAY_FROM_STD_STRING(std::string("Doe")), 21);
-// 2. Create appropriate marshaller.
-VirgilJsonDataMarshaller marshaller;
-// 3. Marshal data object.
-VirgilByteArray data = marshaller.marshal(ticket);
-// 4. Restore data object.
-VirgilTicket * restoredTicket = marshaller.demarshalTicket(data);
-VirgilUserInfoTicket& restoredUserInfoTicket = restoredTicket->asUserInfoTicket();
-delete restoredTicket;
-</source>
+* [[sign | https://github.com/VirgilSecurity/virgil/blob/master/programs/sign.cxx]] - shows how to sign small amount of data.
+* [[verify | https://github.com/VirgilSecurity/virgil/blob/master/programs/verify.cxx]] - shows how to verify small amount of data.
+* [[stream_sign | https://github.com/VirgilSecurity/virgil/blob/master/programs/stream_sign.cxx]] - shows how to sign large amount of data.
+* [[stream_sign | https://github.com/VirgilSecurity/virgil/blob/master/programs/stream_sign.cxx]] - shows how to verify large amount of data.
 
+== Marshalling ==
+* [[marshal_user_info | https://github.com/VirgilSecurity/virgil/blob/master/programs/marshal_user_info.cxx]] - shows how to use marshalling.
+* [[demarshal_user_info | https://github.com/VirgilSecurity/virgil/blob/master/programs/demarshal_user_info.cxx]] - shows how to use demarshalling.

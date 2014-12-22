@@ -97,6 +97,9 @@ This section contains examples description.
 * [[password_stream_encrypt | https://github.com/VirgilSecurity/virgil/blob/master/programs/password_stream_encrypt.cxx]] - shows how to encrypt large amount of data with password.
 * [[password_stream_decrypt | https://github.com/VirgilSecurity/virgil/blob/master/programs/password_stream_decrypt.cxx]] - shows how to decrypt large amount of data with password.
 
+== Share encryption key ==
+* [[share_key | https://github.com/VirgilSecurity/virgil/blob/master/programs/share_key.cxx]] - shows how to share encryption key between different users - owners of public key and private key.
+
 == Signing ==
 * [[sign | https://github.com/VirgilSecurity/virgil/blob/master/programs/sign.cxx]] - shows how to sign small amount of data.
 * [[verify | https://github.com/VirgilSecurity/virgil/blob/master/programs/verify.cxx]] - shows how to verify small amount of data.

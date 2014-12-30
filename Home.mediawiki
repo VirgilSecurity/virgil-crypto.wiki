@@ -2,12 +2,12 @@
 
 == Introduction ==
 This cross-platform library contains code
-to interact with the [http://VirgilSecurity.com VirgilSecurity] infrastructure.
+to interact with the [http://VirgilSecurity.com Virgil Security] infrastructure.
 
 == Library purposes ==
 # Encrypt and decrypt data.
 # Sign and verify data.
-# Work with objects from [http://VirgilSecurity.com VirgilSecurity PKI Service].
+# Work with objects from the [http://VirgilSecurity.com Virgil Security PKI Service].
 
 == Where library can be used ==
 * on the client-side application;

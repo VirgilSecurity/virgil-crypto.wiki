@@ -1,8 +1,8 @@
 = Library: virgil =
 
 == Introduction ==
-This is cross-platform library that contains code
-to interact with [http://VirgilSecurity.com VirgilSecurity] infrastructure.
+This cross-platform library contains code
+to interact with the [http://VirgilSecurity.com VirgilSecurity] infrastructure.
 
 == Library purposes ==
 # Encrypt and decrypt data.

@@ -9,7 +9,7 @@ This section describes how to build virgil PHP library in in a different environ
 * [[Python | https://www.python.org/]] (accessible in command prompt). Modules: yaml, argparse. Minimum version: 2.6.
 * [[SWIG | http://www.swig.org/]] (accessible in command prompt). Minimum version: 3.0.
 * [[PHP | http://php.net/]] (accessible in command prompt). Minimum version: 5.4.
-* PHP Devel (accessible in command prompt). Minimum version: same as PHP. Installation process is platform-dependent.
+* PHP Devel. Minimum version: same as PHP. Installation process is platform-dependent.
 * [[PHPUnit | https://phpunit.de/]] (accessible in command prompt). Minimum version: 4.5. This dependency is OPTIONAL and used to run unit tests.
 
 === Build steps ===

@@ -21,7 +21,7 @@ to interact with the [http://VirgilSecurity.com Virgil Security] infrastructure.
 | [[C++ implementation|C++]]
 | Any
 |-
-| PHP
+| [[PHP implementation|PHP]]
 | Unix, Linux, OS X
 |-
 | C#

@@ -2,7 +2,7 @@
 
 == Introduction ==
 This cross-platform library contains code
-to interact with the [http://VirgilSecurity.com Virgil Security] infrastructure.
+to encrypt, decrypt, sign and verify any data.
 
 == Library purposes ==
 # Encrypt and decrypt data.

@@ -117,7 +117,9 @@ using (var cipher = new VirgilCipher())
     const string password = "uS8wsWvc77";
 
     cipher.addPasswordRecipient(Encoding.UTF8.GetBytes(password));
+
     var encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), true);
+
     var decryptedData = cipher.decryptWithPassword(encryptedData, 
         Encoding.UTF8.GetBytes(password));
 

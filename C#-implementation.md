@@ -150,4 +150,5 @@ using (var cipher = new VirgilCipher())
     Console.WriteLine(Encoding.UTF8.GetString(decryptedData2));
 }
 ```
-#####Encryption content info
+#####Encryption Content Info
+In examples above the data were encrypted with embedded content info.   

@@ -7,9 +7,11 @@
   * [Requirements](#requirements)
   * [Preparation](#preparation)
   * [Build Steps](#build_steps)
-* [Getting Started](#getting_started)
-  * [Usage](#usage)
-  * [Examples](#examples)
+* [Usage](#usage)
+  * [Install](#install)
+  * [Key generation](#key_generation)
+  * [Encryption](#encryption)
+  * [Signing](#signing)
 
 ## <a name='project_details' >Project Details</a>
 Learn more about the Virgil Lib project for C#, supported platforms, build details and other.
@@ -48,9 +50,22 @@ Configure environment PATH to use Swig.
 ```
 set SWIGPATH=%SWIGPATH%;c:\My_Swig
 ```
-## <a name='getting_started' >Getting Started</a>
-Install the Virgil.Net with Visual Studio NuGet UI or at the Package Management Console with command:
+## <a name='usage' >Usage</a>
+### <a name='install' >Install</a>
+Install the **Virgil.Net** with Visual Studio NuGet UI or run command in the Package Management console:
 ```
 PM> Install-Package Virgil.Net
 ```
 Run with ` -version ` for option
+### <a name='key_generation'>Key generation</a>
+Generate a private/public keypair:
+```C#
+using (var keypair = new VirgilKeyPair())
+{
+    var privateKey = keypair.privateKey();
+    var publicKey = keypair.publicKey();
+
+    Console.WriteLine(Encoding.UTF8.GetString(privateKey));
+    Console.WriteLine(Encoding.UTF8.GetString(publicKey));
+}
+```

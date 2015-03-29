@@ -109,19 +109,19 @@ TEyyoHPfdekAMiEXQDQZTZPy2FPSzhqDl1GJSHhKLcMNhntcdRP5Zeyc9jDtu1+m
 -----END PUBLIC KEY-----
 ```
 ### <a name='encryption'>Encryption</a>
-The Virgil Lib allows to encrypt data using several types of recipients such as password and public key. The following example shows encryption with only one recipient(password). 
+The Virgil Lib allows to encrypt data using several types of recipients such as password and public key. The following example shows encryption with only one recipient. 
 ```C#
+using (var keyPair = new VirgilKeyPair())
 using (var cipher = new VirgilCipher())
 {
     const string text = "Encrypt me";
-    const string password = "uS8wsWvc77";
+    const string certificateId = "AB82FD88-3DAE-420C-BED0-8D47B7DA497F";
 
-    cipher.addPasswordRecipient(Encoding.UTF8.GetBytes(password));
+    cipher.addKeyRecipient(Encoding.UTF8.GetBytes(certificateId), keyPair.publicKey());
 
     var encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), true);
-
-    var decryptedData = cipher.decryptWithPassword(encryptedData, 
-        Encoding.UTF8.GetBytes(password));
+    var decryptedData = cipher.decryptWithKey(encryptedData, 
+        Encoding.UTF8.GetBytes(certificateId), keyPair.privateKey());
 
     Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
 }

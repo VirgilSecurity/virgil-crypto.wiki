@@ -109,7 +109,7 @@ TEyyoHPfdekAMiEXQDQZTZPy2FPSzhqDl1GJSHhKLcMNhntcdRP5Zeyc9jDtu1+m
 -----END PUBLIC KEY-----
 ```
 ### <a name='encryption'>Encryption</a>
-#####Encrypt data with password recepients
+#####Encrypt data with password recipients
 ```C#
 using (var cipher = new VirgilCipher())
 {
@@ -124,6 +124,18 @@ using (var cipher = new VirgilCipher())
     Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
 }
 ```
-```
-Encrypt me
+Encrypt data with multiple password recepients
+```C#
+using (var cipher = new VirgilCipher())
+{
+    const string text = "Encrypt me";
+    const string password = "uS8wsWvc77";
+
+    cipher.addPasswordRecipient(Encoding.UTF8.GetBytes(password));
+    var encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), true);
+    var decryptedData = cipher.decryptWithPassword(encryptedData, 
+        Encoding.UTF8.GetBytes(password));
+
+    Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
+}
 ```

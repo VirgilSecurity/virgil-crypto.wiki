@@ -118,7 +118,8 @@ using (var virgilCipher = new VirgilCipher())
 
     virgilCipher.addPasswordRecipient(Encoding.UTF8.GetBytes(password));
     var encryptedData = virgilCipher.encrypt(Encoding.UTF8.GetBytes(text), true);
-    var decryptedData = virgilCipher.decryptWithPassword(encryptedData, Encoding.UTF8.GetBytes(password));
+    var decryptedData = virgilCipher.decryptWithPassword(encryptedData, 
+        Encoding.UTF8.GetBytes(password));
 
     Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
 }

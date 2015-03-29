@@ -49,3 +49,8 @@ Configure environment PATH to use Swig.
 set SWIGPATH=%SWIGPATH%;c:\My_Swig
 ```
 ## <a name='getting_started' >Getting Started</a>
+Install the Virgil.Net with Visual Studio NuGet UI or at the Package Management Console with command:
+```
+PM> Install-Package Virgil.Net
+```
+Run with ` -version ` for option

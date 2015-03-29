@@ -128,27 +128,6 @@ using (var cipher = new VirgilCipher())
 ```
 Encrypt data for multiple number of recipients.
 ```C#
-using (var cipher = new VirgilCipher())
-{
-    const string text = "Encrypt me";
-    const string password1 = "uS8wsWvc77";
-    const string password2 = "Cy2DWuTvnd";
-
-    cipher.addPasswordRecipient(Encoding.UTF8.GetBytes(password1));
-    cipher.addPasswordRecipient(Encoding.UTF8.GetBytes(password2));
-
-    var encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), true);
-
-    var decryptedData1 = cipher.decryptWithPassword(encryptedData,
-        Encoding.UTF8.GetBytes(password1));
-    var decryptedData2 = cipher.decryptWithPassword(encryptedData,
-        Encoding.UTF8.GetBytes(password1));
-
-    Console.WriteLine(Encoding.UTF8.GetString(decryptedData1));
-    Console.WriteLine(Encoding.UTF8.GetString(decryptedData2));
-}
-```
-```C#
 using (var keyPair = new VirgilKeyPair())
 using (var cipher = new VirgilCipher())
 {

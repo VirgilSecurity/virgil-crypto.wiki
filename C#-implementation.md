@@ -126,7 +126,7 @@ using (var cipher = new VirgilCipher())
     Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
 }
 ```
-It is also possible to encrypt the data for multiple number of recipients.
+Encrypt data for multiple number of recipients.
 ```C#
 using (var cipher = new VirgilCipher())
 {

@@ -3,3 +3,5 @@
 [[C++ implementation|C++]]
 
 [[PHP implementation|PHP]]
+
+[[C# implementation|C#]]

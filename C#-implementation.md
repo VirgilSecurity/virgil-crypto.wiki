@@ -108,5 +108,18 @@ TEyyoHPfdekAMiEXQDQZTZPy2FPSzhqDl1GJSHhKLcMNhntcdRP5Zeyc9jDtu1+m
 /Wjz83ch3CPTSHzCnJE=
 -----END PUBLIC KEY-----
 ```
-
 ### <a name='encryption'>Encryption</a>
+#####Encrypt data with password
+```C#
+using (var virgilCipher = new VirgilCipher())
+{
+    const string text = "Encrypt me";
+    const string password = "uS8wsWvc77";
+
+    virgilCipher.addPasswordRecipient(Encoding.UTF8.GetBytes(password));
+    var encryptedData = virgilCipher.encrypt(Encoding.UTF8.GetBytes(text), true);
+    var decryptedData = virgilCipher.decryptWithPassword(encryptedData, Encoding.UTF8.GetBytes(password));
+
+    Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
+}
+```

@@ -41,8 +41,11 @@ This section describes how to build Virgil.Net library.
 
 ### <a name='preparation'>Preparation</a>
 Configure environment PATH to use Python. 
-```set PYTHONPATH=%PYTHONPATH%;C:\My_python_lib```
+```
+set PYTHONPATH=%PYTHONPATH%;C:\My_python_lib)
+```
 Configure environment PATH to use Swig. 
-```set SWIGPATH=%SWIGPATH%;c:\My_Swig```
-
+```
+set SWIGPATH=%SWIGPATH%;c:\My_Swig
+```
 ## <a name='getting_started' >Getting Started</a>

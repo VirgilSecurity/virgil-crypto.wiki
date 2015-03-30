@@ -164,15 +164,14 @@ The Virgil Lib allows to encrypt data using several types of recipients such as 
 using (var keyPair = new VirgilKeyPair())
 using (var cipher = new VirgilCipher())
 {
-    const string text = "Encrypt me";
-    const string certId = "AB82FD88-3DAE-420C-BED0-8D47B7DA497F";
+    var data = Encoding.UTF8.GetBytes("Encrypt me");
+    var cert = Encoding.UTF8.GetBytes("AB82FD88-3DAE-420C-BED0-8D47B7DA497F");
 
-    cipher.addKeyRecipient(Encoding.UTF8.GetBytes(certId), keyPair.publicKey());
+    cipher.addKeyRecipient(cert, keyPair.publicKey());
 
-    var encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), true);
-
-    var decryptedData = cipher.decryptWithKey(encryptedData, 
-        Encoding.UTF8.GetBytes(certId), keyPair.privateKey());
+    var cipherData = cipher.encrypt(data, true);
+    var decryptedData = cipher
+        .decryptWithKey(cipherData, cert, keyPair.privateKey());
 
     Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
 }

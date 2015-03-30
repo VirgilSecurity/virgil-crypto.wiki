@@ -182,19 +182,18 @@ Encrypt data for multiple number of recipients.
 using (var keyPair = new VirgilKeyPair())
 using (var cipher = new VirgilCipher())
 {
-    const string text = "Encrypt me";
-    const string password = "uS8wsWvc77";
-    const string certId = "AB82FD88-3DAE-420C-BED0-8D47B7DA497F";
+    var input = Encoding.UTF8.GetBytes("Encrypt me");
+    var password = Encoding.UTF8.GetBytes("uS8wsWvc77");
+    var certificate = Encoding.UTF8.GetBytes("AB82FD88-3DAE-420C-BED0-8D47B7DA497F");
 
-    cipher.addPasswordRecipient(Encoding.UTF8.GetBytes(password));
-    cipher.addKeyRecipient(Encoding.UTF8.GetBytes(certId), keyPair.publicKey());
+    cipher.addPasswordRecipient(password);
+    cipher.addKeyRecipient(certificate, keyPair.publicKey());
 
-    var encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), true);
+    var encryptedData = cipher.encrypt(input, true);
 
-    var decryptedData1 = cipher.decryptWithPassword(encryptedData, 
-        Encoding.UTF8.GetBytes(password));
-    var decryptedData2 = cipher.decryptWithKey(encryptedData,
-        Encoding.UTF8.GetBytes(certId), keyPair.privateKey());
+    var decryptedData1 = cipher.decryptWithPassword(encryptedData, password);
+    var decryptedData2 = cipher.decryptWithKey(encryptedData, 
+        certificate, keyPair.privateKey());
 
     Console.WriteLine(Encoding.UTF8.GetString(decryptedData1));
     Console.WriteLine(Encoding.UTF8.GetString(decryptedData2));

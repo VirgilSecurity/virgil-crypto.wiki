@@ -177,7 +177,7 @@ using (var cipher = new VirgilCipher())
 }
 ```
 ### <a name='signing'>Signing</a>
-#####Using sing/verify for encrypted data
+#####Using sign/verify for encrypted data
 ```C#
 using (var keyPair = new VirgilKeyPair())
 using (var signer = new VirgilSigner())

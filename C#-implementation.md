@@ -177,3 +177,33 @@ using (var cipher = new VirgilCipher())
 }
 ```
 ### <a name='signing'>Signing</a>
+#####Using sing/verify for encrypted data
+```C#
+using (var keyPair = new VirgilKeyPair())
+using (var signer = new VirgilSigner())
+using (var cipher = new VirgilCipher())
+{
+    const string text = "Encrypt me";
+    const string certId = "AB82FD88-3DAE-420C-BED0-8D47B7DA497F";
+
+    var certIdBytes = Encoding.UTF8.GetBytes(certId);
+    
+    cipher.addKeyRecipient(certIdBytes, keyPair.publicKey());
+    var encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), true);
+
+    var virgilSign = signer.sign(encryptedData, certIdBytes, keyPair.privateKey());
+    Console.WriteLine(Encoding.UTF8.GetString(virgilSign.toJson()));
+
+    if (signer.verify(encryptedData, virgilSign, keyPair.publicKey()))
+    {
+        var decryptedData = cipher.decryptWithKey(encryptedData,
+        certIdBytes, keyPair.privateKey());
+
+        Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
+    }
+    else
+    {
+        Console.WriteLine("Signer is not valid.");
+    }
+}
+```

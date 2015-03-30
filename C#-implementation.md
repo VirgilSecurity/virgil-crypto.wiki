@@ -33,23 +33,73 @@ Note that this Virgil.Net covers all the same functionality as the [C++](https:/
 The Virgil.Net is released as Nuget packages. Please see [NuGet](https://www.nuget.org/) package for the latest stable and pre-release versions. The Virgil.Net NuGet package contain everything you needed in your .NET application. 
 
 ## <a name='build' >Build</a>
-This section describes how to build Virgil.Net library.
+This section describes how to build Virgil.Net library yourself.
+
+To build library on a Windows machine you will need following tools:
 ### <a name='requirements'>Requirements</a>
-* Windows 7+
-* Visual Studio 2013+
-* Python/Python-Yaml
-* Swig
-* CMake
+* [Visual Studio 2013 +](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx) 
+* [Python](https://www.python.org/downloads/) Minimum version: 2.6. 
+* [python-yaml](http://pyyaml.org/wiki/PyYAML) 
+* [Swigwin](http://www.swig.org/download.html) Minimum version: 3.0
+* [CMake](http://www.cmake.org/download/)  Minimum version: 2.8.
+
 
 ### <a name='preparation'>Preparation</a>
-Configure environment PATH to use Python. 
-```
-set PYTHONPATH=%PYTHONPATH%;C:\My_python_lib)
-```
-Configure environment PATH to use Swig. 
-```
-set SWIGPATH=%SWIGPATH%;c:\My_Swig
-```
+
+**python**, **swig** and **cmake** should be accessible through command line. Open a new terminal window and check each. 
+
+To add Python go to Advanced System Settings > Environment variables. Choose variable "Path", click Edit and prepend its value with the path to python installation folder, in my case it will look like this :  **C:\Python34\;**C:\ProgramData\Oracle\Jav...
+
+Do same steps for cmake and swig. 
+
+To check setup open new terminal window and type **python**, **swig** and **cmake** commands. None should return
+ `'* is not recognized as internal or external command, operable program of batch file'`
+error.
+
+### <a name='preparation'>Compilation</a>
+
+After you finished downloading sources, navigate to the projects folder.
+
+Open a new terminal window in this folder and execute this lists of commands: 
+
+    setlocal enabledelayedexpansion
+    rmdir /s /q build 
+    rmdir /s /q install
+    
+    echo "Build for i386 architecture..."
+    call "C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools\VsDevCmd.bat"
+    
+    mkdir build\x86
+    cd build\x86
+    
+    cmake ../.. -DCMAKE_INSTALL_PREFIX=../../install -DCMAKE_BUILD_TYPE=Release -DPLATFORM_NAME=CSharp -G"NMake Makefiles"
+    
+    nmake
+    nmake install
+    
+    cd ../..
+    
+    echo "Build for x86_64 architecture..."
+    call "C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" x86_amd64
+    
+    mkdir build\x64
+    cd build\x64
+    
+    cmake ../.. -DCMAKE_INSTALL_PREFIX=../../install -DCMAKE_BUILD_TYPE=Release -DPLATFORM_NAME=CSharp -G"NMake Makefiles"
+    
+    nmake
+    nmake install
+    
+    cd ../..
+
+If you have different version of Visual Studio installed or if it installed not in standard path, don't forget to change paths in command list. We recommend to store this command in a bat file for easier use.
+
+
+### <a name='preparation'>Build Artifacts</a>
+
+After build is done, navigate to the [PROJECT_ROOT]\install\csharp\lib\ folder. It will contain x64 and x86 versions of native DLL's and a C# wrapper DLL virgil.assembly.dll. 
+  
+
 ## <a name='usage' >Usage</a>
 ### <a name='install' >Install</a>
 Install the **Virgil.Net** with Visual Studio NuGet UI or run command in the Package Management console:

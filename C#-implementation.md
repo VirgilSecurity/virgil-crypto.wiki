@@ -231,21 +231,20 @@ using (var keyPair = new VirgilKeyPair())
 using (var signer = new VirgilSigner())
 using (var cipher = new VirgilCipher())
 {
-    const string text = "Encrypt me";
-    const string certId = "AB82FD88-3DAE-420C-BED0-8D47B7DA497F";
+    var data = Encoding.UTF8.GetBytes("Encrypt me");
+    var cert = Encoding.UTF8.GetBytes("AB82FD88-3DAE-420C-BED0-8D47B7DA497F");
 
-    var certIdBytes = Encoding.UTF8.GetBytes(certId);
-    
-    cipher.addKeyRecipient(certIdBytes, keyPair.publicKey());
-    var encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), true);
+    cipher.addKeyRecipient(cert, keyPair.publicKey());
+    var encryptedData = cipher.encrypt(data, true);
 
-    var sign = signer.sign(encryptedData, certIdBytes, keyPair.privateKey());
+    var sign = signer.sign(encryptedData, cert, keyPair.privateKey());
+
     Console.WriteLine(Encoding.UTF8.GetString(sign.toJson()));
 
     if (signer.verify(encryptedData, sign, keyPair.publicKey()))
     {
-        var decryptedData = cipher.decryptWithKey(encryptedData,
-        certIdBytes, keyPair.privateKey());
+        var decryptedData = cipher.decryptWithKey(encryptedData, 
+            cert, keyPair.privateKey());
 
         Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
     }

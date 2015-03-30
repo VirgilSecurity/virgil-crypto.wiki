@@ -152,4 +152,27 @@ using (var cipher = new VirgilCipher())
 ```
 #####Encryption Content Info
 Content Info - it is a specified data structure which contains information about encryption algorithm, recipients and other. The Content Info generated on encryption stage and have to be defined on decryption stage.
-Usually the ContentInfo packed into encrypted data as it was shown in examples above. To keep ContentInfo embedded in encrypted data, just use parameter in method encrypt.
+Usually the ContentInfo packed into encrypted data as it was shown in examples above. To keep the ContentInfo embedded into encrypted data, just use parameter in method encrypt.
+Here is example of usage Content Info separately from encrypted data.
+```C#
+const string text = "Encrypt me";
+const string password = "uS8wsWvc77";
+
+byte[] encryptedData;
+byte[] contentInfo;
+
+using (var cipher = new VirgilCipher())
+{
+    cipher.addPasswordRecipient(Encoding.UTF8.GetBytes(password));
+    encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), false);
+    contentInfo = cipher.getContentInfo();
+}
+
+using (var cipher = new VirgilCipher())
+{
+    cipher.setContentInfo(contentInfo);
+    var decryptedData = cipher.decryptWithPassword(encryptedData, 
+        Encoding.UTF8.GetBytes(password));
+    Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
+}
+```

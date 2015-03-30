@@ -14,7 +14,7 @@
   * [Signing](#signing)
 
 ## <a name='project_details' >Project Details</a>
-Learn more about the Virgil Lib project for C#, supported platforms, build details and other.
+Learn more about the Virgil Lib project for C#, supported platforms, build details, etc.
 
 ### <a name='overview' >Overview</a>
 
@@ -112,11 +112,18 @@ Run with ` -version ` for option
 ```C#
 using (var keypair = new VirgilKeyPair())
 {
-    Console.WriteLine(Encoding.UTF8.GetString(keypair.privateKey()));
     Console.WriteLine(Encoding.UTF8.GetString(keypair.publicKey()));
+    Console.WriteLine(Encoding.UTF8.GetString(keypair.privateKey()));
 }
 ```
 ```
+-----BEGIN PUBLIC KEY-----
+MIGbMBQGByqGSM49AgEGCSskAwMCCAEBDQOBggAECiU2UWAr3V/1UTN1RwmHfcFt
+ETwDTj3GOVPmP3H8SEzZCk8TN2ufSSE4Af+l3TMPVRYUt2YPe+4NpZKTaU5T0YY2
+22P12OfEPf2shLJWh9XYtPB5JV0vH/GmE2+Va2L9PiUWZKyacip36xdwBA8bT9fg
+Cm8xKekKJrbRvpzFqak=
+-----END PUBLIC KEY-----
+
 -----BEGIN EC PRIVATE KEY-----
 MIHaAgEBBEBVsSlBg4OWcjemar1tvDK80gt0ykU1FSUBBwajdBah0pgY9nj0rxsZ
 GuFxVSEXydDIeDlDTcx/S2j1BLPdEWnJoAsGCSskAwMCCAEBDaGBhQOBggAECiU2
@@ -124,23 +131,23 @@ UWAr3V/1UTN1RwmHfcFtETwDTj3GOVPmP3H8SEzZCk8TN2ufSSE4Af+l3TMPVRYU
 t2YPe+4NpZKTaU5T0YY222P12OfEPf2shLJWh9XYtPB5JV0vH/GmE2+Va2L9PiUW
 ZKyacip36xdwBA8bT9fgCm8xKekKJrbRvpzFqak=
 -----END EC PRIVATE KEY-----
-
------BEGIN PUBLIC KEY-----
-MIGbMBQGByqGSM49AgEGCSskAwMCCAEBDQOBggAECiU2UWAr3V/1UTN1RwmHfcFt
-ETwDTj3GOVPmP3H8SEzZCk8TN2ufSSE4Af+l3TMPVRYUt2YPe+4NpZKTaU5T0YY2
-22P12OfEPf2shLJWh9XYtPB5JV0vH/GmE2+Va2L9PiUWZKyacip36xdwBA8bT9fg
-Cm8xKekKJrbRvpzFqak=
------END PUBLIC KEY-----
 ```
-Use password to encrypt private key
+Generate keypair with encrypted private key
 ```C#
 using (var keypair = new VirgilKeyPair(Encoding.UTF8.GetBytes("password")))
 {
-    Console.WriteLine(Encoding.UTF8.GetString(keypair.privateKey()));
     Console.WriteLine(Encoding.UTF8.GetString(keypair.publicKey()));
+    Console.WriteLine(Encoding.UTF8.GetString(keypair.privateKey()));
 }
 ```
 ```
+-----BEGIN PUBLIC KEY-----
+MIGbMBQGByqGSM49AgEGCSskAwMCCAEBDQOBggAEVMDDR8qtzvIt1B1TTqZRNSdh
+kjcPv9zPuwaApaCdRgXkfmyY1+85ZHTcQw9sJoW3bDU5UCzjvRpyWe4sFX1yCjb+
+TEyyoHPfdekAMiEXQDQZTZPy2FPSzhqDl1GJSHhKLcMNhntcdRP5Zeyc9jDtu1+m
+/Wjz83ch3CPTSHzCnJE=
+-----END PUBLIC KEY-----
+
 -----BEGIN ENCRYPTED PRIVATE KEY-----
 MIIBMTA0BgoqhkiG9w0BDAEDMCYEIDlkC4sYtI8BqGfVe2F0VjBN6cuuRA5+uPu5
 4b+x8cj2AgIgAASB+HJ3quJkjrTdMpiVw5ZtsS20QSyYZ3BC6lQJJg1nXEWn0yBV
@@ -150,16 +157,9 @@ DaiDcBJpYnwm8Y6Rf+7bWko0NiCv08y7P9jV0D1x28yNZBPX+Nw5/mUFj4KP+aIa
 CvoT1urViYtrKz2eXaA4ZUVtHrEixHx01eqYhfWgpwWXiqdG5yVT3IQJzzwXLakZ
 H6PaFZvLr+PSnrAjiXYWApAW0pee
 -----END ENCRYPTED PRIVATE KEY-----
-
------BEGIN PUBLIC KEY-----
-MIGbMBQGByqGSM49AgEGCSskAwMCCAEBDQOBggAEVMDDR8qtzvIt1B1TTqZRNSdh
-kjcPv9zPuwaApaCdRgXkfmyY1+85ZHTcQw9sJoW3bDU5UCzjvRpyWe4sFX1yCjb+
-TEyyoHPfdekAMiEXQDQZTZPy2FPSzhqDl1GJSHhKLcMNhntcdRP5Zeyc9jDtu1+m
-/Wjz83ch3CPTSHzCnJE=
------END PUBLIC KEY-----
 ```
 ### <a name='encryption'>Encryption</a>
-The Virgil Lib allows to encrypt data using several types of recipients such as password and public key. The following example shows encryption with only one recipient. 
+The Virgil Lib allows to encrypt data using several types of recipients such as password recipient and key transport recipient. The following example shows encryption with only one recipient. 
 ```C#
 using (var keyPair = new VirgilKeyPair())
 using (var cipher = new VirgilCipher())

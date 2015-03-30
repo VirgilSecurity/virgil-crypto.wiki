@@ -176,3 +176,4 @@ using (var cipher = new VirgilCipher())
     Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
 }
 ```
+### <a name='signing'>Signing</a>

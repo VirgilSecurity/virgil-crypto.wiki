@@ -203,24 +203,24 @@ Content Info - it is a specified data structure which contains information about
 Usually the ContentInfo packed into encrypted data as it was shown in examples above. To keep the ContentInfo embedded into encrypted data, just use parameter in method encrypt.
 Here is example of usage Content Info separately from encrypted data.
 ```C#
-const string text = "Encrypt me";
-const string password = "uS8wsWvc77";
+var data = Encoding.UTF8.GetBytes("Encrypt me");
+var password = Encoding.UTF8.GetBytes("uS8wsWvc77");
 
 byte[] encryptedData;
 byte[] contentInfo;
 
 using (var cipher = new VirgilCipher())
 {
-    cipher.addPasswordRecipient(Encoding.UTF8.GetBytes(password));
-    encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), false);
+    cipher.addPasswordRecipient(password);
+    encryptedData = cipher.encrypt(data, false);
     contentInfo = cipher.getContentInfo();
 }
 
 using (var cipher = new VirgilCipher())
 {
     cipher.setContentInfo(contentInfo);
-    var decryptedData = cipher.decryptWithPassword(encryptedData, 
-        Encoding.UTF8.GetBytes(password));
+    var decryptedData = cipher.decryptWithPassword(encryptedData, password);
+
     Console.WriteLine(Encoding.UTF8.GetString(decryptedData));
 }
 ```

@@ -191,10 +191,10 @@ using (var cipher = new VirgilCipher())
     cipher.addKeyRecipient(certIdBytes, keyPair.publicKey());
     var encryptedData = cipher.encrypt(Encoding.UTF8.GetBytes(text), true);
 
-    var virgilSign = signer.sign(encryptedData, certIdBytes, keyPair.privateKey());
-    Console.WriteLine(Encoding.UTF8.GetString(virgilSign.toJson()));
+    var sign = signer.sign(encryptedData, certIdBytes, keyPair.privateKey());
+    Console.WriteLine(Encoding.UTF8.GetString(sign.toJson()));
 
-    if (signer.verify(encryptedData, virgilSign, keyPair.publicKey()))
+    if (signer.verify(encryptedData, sign, keyPair.publicKey()))
     {
         var decryptedData = cipher.decryptWithKey(encryptedData,
         certIdBytes, keyPair.privateKey());

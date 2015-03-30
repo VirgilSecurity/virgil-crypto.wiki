@@ -151,4 +151,5 @@ using (var cipher = new VirgilCipher())
 }
 ```
 #####Encryption Content Info
-In examples above the data were encrypted with embedded content info.   
+Content Info - it is a specified data structure which contains information about encryption algorithm, recipients and other. The Content Info generated on encryption stage and have to be defined on decryption stage.
+Usually the ContentInfo packed into encrypted data as it was shown in examples above. To keep ContentInfo embedded in encrypted data, just use parameter in method encrypt.

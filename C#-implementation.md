@@ -226,7 +226,7 @@ using (var cipher = new VirgilCipher())
 ```
 ### <a name='signing'>Signing</a>
 #####Using sign/verify for encrypted data
-In example below uses encrypted data for sign/verify, but it can be done for any data chosen by developer.
+In example below used encrypted data for sign/verify, but it can be done for any data chosen by developer.
 ```C#
 using (var keyPair = new VirgilKeyPair())
 using (var signer = new VirgilSigner())

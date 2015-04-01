@@ -4,4 +4,4 @@
 
 [[PHP implementation|PHP]]
 
-[[C# implementation|C#]]
+[[.NET implementation|.NET]]

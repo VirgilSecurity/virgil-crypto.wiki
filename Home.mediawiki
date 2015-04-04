@@ -27,6 +27,6 @@ to encrypt, decrypt, sign and verify any data.
 | [[C# implementation|C#]]
 | Any that supports .NET platform
 |-
-| AS3
+| AS3 / ActionScript 3
 | Any
 |}

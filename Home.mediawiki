@@ -24,7 +24,7 @@ to encrypt, decrypt, sign and verify any data.
 | [[PHP implementation|PHP]]
 | Unix, Linux, OS X
 |-
-| [[C# implementation|C#]]
+| [[.NET implementation|C#]]
 | Any that supports .NET platform
 |-
 | AS3 / ActionScript 3

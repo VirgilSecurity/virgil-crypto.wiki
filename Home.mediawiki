@@ -32,8 +32,8 @@ to encrypt, decrypt, sign and verify any data.
 |}
 
 == Virgil PKI API documentation ==
- * [Link Account management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Account-management]
- * [Link Certificate management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Certificate-management]
- * [Link Ticket management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Ticket-management]
- * [Link Search | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Search]
- * [Link Error and response codes | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Response-and-error-codes]
+ * [[Link Account management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Account-management]]
+ * [[Link Certificate management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Certificate-management]]
+ * [[Link Ticket management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Ticket-management]]
+ * [[Link Search | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Search]]
+ * [[Link Error and response codes | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Response-and-error-codes]]

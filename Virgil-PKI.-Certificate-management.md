@@ -4,8 +4,8 @@
  * [REMOVE /objects/certificate/{certificate-id}](#remove-objectscertificatecertificate-id)
 
 Create **`Certificate`** endpoint has two different use-cases:
-* **`ATTACH`**. Creates **`Certificate`** for **`Account`** specified by **account_id** parameter. The authorization is **NEEDED** and **account_id** parameter required.
-* **`CREATE`**. Creates new **`Account`** / **`Certificate`** pair. The authorization is **NOT NEEDED** and **account_id** parameter is omitted.
+* **`ADD`**. Creates **`Certificate`** for **`Account`** specified by **account_id** parameter. The authorization is **NEEDED** and **account_id** parameter required.
+* **`CREATE`**. Creates new **`Public`** / **`Private key`** pair pair. The authorization is **NOT NEEDED** and **account_id** parameter is omitted.
 
 **tickets** parameter is optional when **`Certificate`** get created.
 

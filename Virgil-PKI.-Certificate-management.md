@@ -9,7 +9,7 @@ Create **`Certificate`** endpoint has two different use-cases:
 
 **tickets** parameter is optional when **`Certificate`** get created.
 
-##POST /objects/certificate (ATTACH use-case)
+##POST /objects/certificate (ADD use-case)
 Request info
 ```
 HTTP Request method    POST

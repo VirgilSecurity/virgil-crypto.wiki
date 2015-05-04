@@ -1,4 +1,4 @@
- * [POST /objects/certificate (ATTACH use-case)](#post-objectscertificate-attach-use-case)
+ * [POST /objects/certificate (ADD use-case)](#post-objectscertificate-attach-use-case)
  * [POST /objects/certificate (CREATE use-case)](#post-objectscertificate-create-use-case)
  * [GET /objects/certificate/{certificate-id}](#get-objectscertificatecertificate-id)
  * [REMOVE /objects/certificate/{certificate-id}](#remove-objectscertificatecertificate-id)

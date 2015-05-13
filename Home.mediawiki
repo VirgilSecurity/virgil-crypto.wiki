@@ -35,7 +35,7 @@ to encrypt, decrypt, sign and verify any data.
 PKI service is responsible for management of user's identities (like email, mobile, etc.) and corresponding public keys.
 
 Service entities are: 
-* ```**Account**``` - represents the service customer. Top-level entity that aggregates all user's public keys. 
+* **Account** - represents the service customer. Top-level entity that aggregates all user's public keys. 
 * **```Public Key```** - holds public key information for user's account and aggregates user identities related to this public key.
 * **```Identity```** - validated user information pieces that use public key to encrypt the data.
 

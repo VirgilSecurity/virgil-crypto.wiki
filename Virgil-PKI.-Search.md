@@ -1,4 +1,4 @@
-
+* [POST /objects/account/actions/search ](#post-objectsaccountactionssearch)
 
 ##POST /objects/account/actions/search
 Retrieve **`Account`** entity by identity specified

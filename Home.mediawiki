@@ -38,6 +38,7 @@ The service operates with 3 entities:
 * Public Key - holds public key information for user's account and aggregates user identities that use this public key to decrypt data
 * Identity - validated user information pieces that use public key to encrypt the data
 
+
 * [[Account management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Account-management]]
 * [[Public keys management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Certificate-management]]
 * [[Identities management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Ticket-management]]

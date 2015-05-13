@@ -1,4 +1,5 @@
 * [POST /objects/account/actions/search ](#post-objectsaccountactionssearch)
+* [POST /objects/identity/actions/search ](#post-objectsidentityactionssearch)
 
 ##POST /objects/account/actions/search
 Retrieve **`Account`** entity by identity specified
@@ -40,4 +41,68 @@ Response body
 Request sample
 ```
 curl -v -X POST https://pki.virgilsecurity.com/objects/account/actions/search --data '{"email": "test@test.com"}'
+```
+
+##POST /objects/identity/actions/search
+Retrieve **`Identity`** entity by value specified
+
+Request info
+```
+HTTP Request method           POST
+Request URL                   https://pki.virgilsecurity.com/objects/identity/actions/search
+Authorization                 Not Needed
+Optional GET paramenters      ?expand=public_key
+```
+
+Request body
+```json
+{
+    "email": "user@virgilsecurity.com"
+}
+```
+
+Response body without ?expand=public_key
+```json
+[
+    {
+        "id":{
+            "account_id":"dfb37d22-5995-bf14-46d8-0202a20f32de",
+            "public_key_id":"75a152b8-022d-6137-3f1a-dc0353639fe8",
+            "identity_id":"a4fc6c26-42fd-97bf-a054-0bc3341100c3"
+        },
+        "class":"user_id",
+        "type":"email",
+        "value":"user@virgilsecurity.com"
+    }
+]
+```
+
+Response body with ?expand=public_key
+```json
+[
+    {
+        "id":{
+            "account_id":"dfb37d22-5995-bf14-46d8-0202a20f32de",
+            "public_key_id":"75a152b8-022d-6137-3f1a-dc0353639fe8",
+            "identity_id":"a4fc6c26-42fd-97bf-a054-0bc3341100c3"
+        },
+        "class":"user_id",
+        "type":"email",
+        "value":"user@virgilsecurity.com",
+        "expanded": {
+            "public_key":{
+                "id":{
+                    "account_id":"dfb37d22-5995-bf14-46d8-0202a20f32de",
+                    "public_key_id":"75a152b8-022d-6137-3f1a-dc0353639fe8"
+                },
+                "public_key":"tkjvnerovgboiej9u5gj4b0best"
+            }
+        }
+    }
+]
+```
+
+Request sample
+```
+curl -v -X POST https://pki.virgilsecurity.com/objects/identity/actions/search\?expand\=public_key --data '{"email": "user@virgilsecurity.com"}'
 ```

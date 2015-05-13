@@ -1,18 +1,16 @@
- * [GET /objects/account/{account-id}](#get-objectsaccountaccount-id)
-
-##GET /objects/account/{account-id}
-Retrieve **`Account`** entity including all nested **`Certificates`** by **account-id** specified.
+##POST /objects/account/actions/search
+Retrieve **`Account`** entity by identity specified
 
 Request info
 ```
-HTTP Request method    GET
-Request URL            https://pki.virgilsecurity.com/objects/account/{account-id}
+HTTP Request method    POST
+Request URL            https://pki.virgilsecurity.com/objects/account/actions/search
 Authorization          Not needed
 ```
 
 Request body
 ```
--
+{}
 ```
 
 Response body

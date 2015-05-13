@@ -1,6 +1,6 @@
  * [POST /objects/public-key (ADD use-case)](#post-objectspublic-key-add-use-case)
  * [POST /objects/public-key (CREATE use-case)](#post-objectspublic-key-create-use-case)
- * [GET /objects/public-key/{public-key-id}](#get-objectspublic-key-public-key-id)
+ * [GET /objects/public-key/{public-key-id}](#get-objectspublickeypublickeyid)
 
 Create **`Public Key`** endpoint has two different use-cases:
 * **`ADD`**. Creates **`Public Key`** for **`Account`** specified by **account_id** parameter. The authorization is **NEEDED** and **account_id** parameter required.

@@ -46,7 +46,7 @@ Response body
         "public_key_id": "17084b40-08f5-4bcd-a739-c0d08c176bad"
     },
     "public_key": "BASE64-ENCODED-STRING",
-    "identities": [...]
+    "identities": []
 }
 ```
 
@@ -91,7 +91,7 @@ Response body
         "public_key_id": "17084b40-08f5-4bcd-a739-c0d08c176bad"
     },
     "public_key": "BASE64-ENCODED-STRING",
-    "identities": [...]
+    "identities": []
 }
 ```
 

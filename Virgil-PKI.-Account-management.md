@@ -5,40 +5,37 @@ Request info
 ```
 HTTP Request method    POST
 Request URL            https://pki.virgilsecurity.com/objects/account/actions/search
-Authorization          Not needed
+Authorization          Not Needed
 ```
 
 Request body
-```
-{}
+```json
+{
+    "email": "test@test.com"
+}
 ```
 
 Response body
 ```json
-{
-    "id": {
-        "account_id": "e33898de-6302-4756-8f0c-5f6c5218e02e"
-    },
-    "certificates": [
-        {
-            "id": {
-                "account_id": "e33898de-6302-4756-8f0c-5f6c5218e02e",
-                "certificate_id": "3a768eea-cbda-4926-a82d-831cb89092aa"
-            },
-            "public_key": "BASE64-ENCODED-STRING"
+[
+    {
+        "id": {
+            "account_id": "981d9537-3cc1-1236-6d63-8a7a608f572f",
         },
-        {
-            "id": {
-                "account_id": "e33898de-6302-4756-8f0c-5f6c5218e02e",
-                "certificate_id": "deb17e15-d47c-449f-b1b0-4d55247d153f"
-            },
-            "public_key": "BASE64-ENCODED-STRING"
-        }
-    ]
-}
+        "public_keys":[
+            {
+                "id":{
+                    "account_id": "dfb37d22-5995-bf14-46d8-0202a20f32de",
+                    "public_key_id": "75a152b8-022d-6137-3f1a-dc0353639fe8"
+                },
+                "public_key":"tkjvnerovgboiej9u5gj4b0best"
+            }
+        ]
+    }
+]
 ```
 
 Request sample
 ```
-curl -v -X GET https://pki.virgilsecurity.com/objects/account/6480ba7a-1b68-141e-b547-ef8d9adc3145
+curl -v -X POST https://pki.virgilsecurity.com/objects/account/actions/search --data '{"email": "test@test.com"}'
 ```

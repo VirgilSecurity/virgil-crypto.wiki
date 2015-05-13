@@ -42,5 +42,5 @@ Service entities are:
 Detailed endpoints information:
 * [[Public keys management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Certificate-management]]
 * [[Identities management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Ticket-management]]
-* [[Search endpoints | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Search-endpoints]]
+* [[Search | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Search]]
 * [[Response and error codes | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Response-and-error-codes]]

@@ -6,7 +6,7 @@ Create **`Public Key`** endpoint has two different use-cases:
 * **`ADD`**. Creates **`Public Key`** for **`Account`** specified by **account_id** parameter. The authorization is **NEEDED** and **account_id** parameter required.
 * **`CREATE`**. Creates new **`Public key`**. The authorization is **NOT NEEDED** and **account_id** parameter is omitted.
 
-**identities** parameter is optional when **`Public Key`** get created.
+**user_data** parameter is optional when **`Public Key`** get created.
 
 ##POST /objects/public-key (ADD use-case)
 Request info
@@ -22,7 +22,7 @@ Request body
 {
     "account_id": "30a7e1b3-e763-4789-a54d-fcc53dcf973a",
     "public_key": "BASE64-ENCODED-STRING",
-    "identities": [                                             
+    "user_data": [                                             
         {
             "class": "user_id",
             "type": "email",
@@ -46,13 +46,13 @@ Response body
         "public_key_id": "17084b40-08f5-4bcd-a739-c0d08c176bad"
     },
     "public_key": "BASE64-ENCODED-STRING",
-    "identities": []
+    "user_data": []
 }
 ```
 
 Request sample
 ```
-curl -v -X POST https://pki.virgilsecurity.com/objects/identity --data '{"account_id": "30a7e1b3-e763-4789-a54d-fcc53dcf973a", "public_key" : "BASE64-ENCODED-STRING", "guid": "a53e98e4-0197-4513-be6d-49836e406aaa"}'
+curl -v -X POST https://pki.virgilsecurity.com/objects/public-key --data '{"account_id": "30a7e1b3-e763-4789-a54d-fcc53dcf973a", "public_key" : "BASE64-ENCODED-STRING", "guid": "a53e98e4-0197-4513-be6d-49836e406aaa"}'
 ```
 
 ##POST /objects/public-key (CREATE use-case)
@@ -67,7 +67,7 @@ Request body
 ```json
 {
     "public_key": "BASE64-ENCODED-STRING",
-    "identities": [                                              
+    "user_data": [                                              
         {
             "class": "user_id",
             "type": "email",
@@ -91,7 +91,7 @@ Response body
         "public_key_id": "17084b40-08f5-4bcd-a739-c0d08c176bad"
     },
     "public_key": "BASE64-ENCODED-STRING",
-    "identities": []
+    "user_data": []
 }
 ```
 
@@ -101,7 +101,7 @@ curl -v -X POST https://pki.virgilsecurity.com/objects/public-key --data '{"publ
 ```
 
 ##GET /objects/public-key/{public-key-id}
-Retrieve the information on **`Public Key`** including all nested **`Identities`**.
+Retrieve the information on **`Public Key`** including all nested **`UserData`** items.
 
 Request info
 ```
@@ -123,7 +123,7 @@ Response body
         "public-key_id": "deb17e15-d47c-449f-b1b0-4d55247d153f"
     },
     "public_key": "BASE64-ENCODED-STRING",
-    "identities": [
+    "user_data": [
         {
             "class": "user_id",
             "type": "phone",

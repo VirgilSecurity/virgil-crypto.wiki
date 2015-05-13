@@ -32,12 +32,12 @@ to encrypt, decrypt, sign and verify any data.
 |}
 
 == Virgil PKI API documentation ==
-PKI service is responsible for management of user's identities (like email, mobile, etc.) and public keys to decrypt data from another service customers.
+PKI service is responsible for management of user's identities (like email, mobile, etc.) and corresponding public keys.
 
-The service operates with 3 entities: 
-* `Account` - represents the service customer. Top-level entity that aggregates all user's public keys. 
-* `Public Key` - holds public key information for user's account and aggregates user identities that use this public key to decrypt data. 
-* `Identity` - validated user information pieces that use public key to encrypt the data
+Service entities are: 
+* **```Account```** - represents the service customer. Top-level entity that aggregates all user's public keys. 
+* **```Public Key```** - holds public key information for user's account and aggregates user identities related to this public key.
+* **```Identity```** - validated user information pieces that use public key to encrypt the data.
 
 Detailed endpoints information:
 * [[Account management | https://github.com/VirgilSecurity/virgil/wiki/Virgil-PKI.-Account-management]]

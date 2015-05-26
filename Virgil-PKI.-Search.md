@@ -1,13 +1,13 @@
-* [POST /objects/account/actions/search ](#post-objectsaccountactionssearch)
-* [POST /objects/user-data/actions/search ](#post-objectsuser-dataactionssearch)
+* [POST /v1/account/actions/search ](#post-objectsaccountactionssearch)
+* [POST /v1/user-data/actions/search ](#post-objectsuser-dataactionssearch)
 
-##POST /objects/account/actions/search
+##POST /v1/account/actions/search
 Retrieve **`Account`** entity by user data specified
 
 Request info
 ```
 HTTP Request method    POST
-Request URL            https://pki.virgilsecurity.com/objects/account/actions/search
+Request URL            https://pki.virgilsecurity.com/v1/account/actions/search
 Authorization          Not Needed
 ```
 
@@ -40,7 +40,7 @@ Response body
 
 Request sample
 ```
-curl -v -X POST https://pki.virgilsecurity.com/objects/account/actions/search --data '{"email": "test@test.com"}'
+curl -v -X POST https://pki.virgilsecurity.com/v1/account/actions/search --data '{"email": "test@test.com"}'
 ```
 
 ##POST /objects/user-data/actions/search
@@ -49,7 +49,7 @@ Retrieve **`UserData`** entity by value specified
 Request info
 ```
 HTTP Request method           POST
-Request URL                   https://pki.virgilsecurity.com/objects/user-data/actions/search
+Request URL                   https://pki.virgilsecurity.com/v1/user-data/actions/search
 Authorization                 Not Needed
 Optional GET paramenters      ?expand=public_key
 ```
@@ -104,5 +104,5 @@ Response body with ?expand=public_key
 
 Request sample
 ```
-curl -v -X POST https://pki.virgilsecurity.com/objects/user-data/actions/search\?expand\=public_key --data '{"email": "user@virgilsecurity.com"}'
+curl -v -X POST https://pki.virgilsecurity.com/v1/user-data/actions/search\?expand\=public_key --data '{"email": "user@virgilsecurity.com"}'
 ```

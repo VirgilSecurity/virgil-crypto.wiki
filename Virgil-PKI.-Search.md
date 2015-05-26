@@ -43,7 +43,7 @@ Request sample
 curl -v -X POST https://pki.virgilsecurity.com/v1/account/actions/search --data '{"email": "test@test.com"}'
 ```
 
-##POST /objects/user-data/actions/search
+##POST /v1/user-data/actions/search
 Retrieve **`UserData`** entity by value specified
 
 Request info

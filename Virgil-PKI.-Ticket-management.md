@@ -1,6 +1,6 @@
- * [POST /objects/user-data](#post-objectsuserdata)
- * [POST /objects/user-data/{user-data-id}/actions/confirm](#post-objectsuser-datauser-data-idactionsconfirm)
- * [POST /objects/user-data/{user-data-id}/actions/resend-confirmation](#post-objectsuser-datauser-data-idactionsresend-confirmation)
+ * [POST /v1/user-data](#post-objectsuserdata)
+ * [POST /v1/user-data/{user-data-id}/actions/confirm](#post-objectsuser-datauser-data-idactionsconfirm)
+ * [POST /v1/user-data/{user-data-id}/actions/resend-confirmation](#post-objectsuser-datauser-data-idactionsresend-confirmation)
 
 Available UserData class/type combinations are:
 * user_id 
@@ -26,11 +26,11 @@ Available UserData class/type combinations are:
     "value": "Bobson"
 ```
 
-##POST /objects/user-data
+##POST /v1/user-data
 Request info
 ```
 HTTP Request method    POST
-Request URL            https://pki.virgilsecurity.com/objects/user-data
+Request URL            https://pki.virgilsecurity.com/v1/user-data
 Authorization          Needed
 ```
 
@@ -71,16 +71,16 @@ Response body
 
 Request sample
 ```
-curl -v -X POST https://pki.virgilsecurity.com/objects/user-data --data '{"public_key_id": "30a7e1b3-e763-4789-a54d-fcc53dcf973a", "class": "user_id", "type": "email", "value": "daniel.rehl@virgilsecurity.com", "guid": "a53e98e4-0197-4513-be6d-49836e406aaa"}'
+curl -v -X POST https://pki.virgilsecurity.com/v1/user-data --data '{"public_key_id": "30a7e1b3-e763-4789-a54d-fcc53dcf973a", "class": "user_id", "type": "email", "value": "daniel.rehl@virgilsecurity.com", "guid": "a53e98e4-0197-4513-be6d-49836e406aaa"}'
 ```
 
-##GET /objects/user-data/{user-data-id}
+##GET /v1/user-data/{user-data-id}
 Retrieve the information on **`UserData`**.
 
 Request info
 ```
 HTTP Request method    GET
-Request URL            https://pki.virgilsecurity.com/objects/user-data/{user-data-id}
+Request URL            https://pki.virgilsecurity.com/v1/user-data/{user-data-id}
 Authorization          Not needed
 ```
 
@@ -105,16 +105,16 @@ Response body
 
 Request sample
 ```
-curl -v -X GET https://pki.virgilsecurity.com/objects/user-data/6480ba7a-1b68-141e-b547-ef8d9adc3145
+curl -v -X GET https://pki.virgilsecurity.com/v1/user-data/6480ba7a-1b68-141e-b547-ef8d9adc3145
 ```
 
-##POST /objects/user-data/{user-data-id}/actions/confirm
+##POST /v1/user-data/{user-data-id}/actions/confirm
 Confirm **`UserData`** ownership by specifying the code received on registration
 
 Request info
 ```
 HTTP Request method    POST
-Request URL            https://pki.virgilsecurity.com/objects/user-data/{user-data-id}/actions/confirm
+Request URL            https://pki.virgilsecurity.com/v1/user-data/{user-data-id}/actions/confirm
 Authorization          Needed
 ```
 
@@ -133,16 +133,16 @@ Response body
 
 Request sample
 ```
-curl -v -X POST https://pki.virgilsecurity.com/objects/user-data/6480ba7a-1b68-141e-b547-ef8d9adc3145/actions/confirm --data '{"guid": "a53e98e4-0197-4513-be6d-49836e406aaa", "code":"F9U0W9"}'
+curl -v -X POST https://pki.virgilsecurity.com/v1/user-data/6480ba7a-1b68-141e-b547-ef8d9adc3145/actions/confirm --data '{"guid": "a53e98e4-0197-4513-be6d-49836e406aaa", "code":"F9U0W9"}'
 ```
 
-##POST /objects/user-data/{user-data-id}/actions/resend-confirmation
+##POST /v1/user-data/{user-data-id}/actions/resend-confirmation
 Resend the **`UserData`**'s confirmation code
 
 Request info
 ```
 HTTP Request method    POST
-Request URL            https://pki.virgilsecurity.com/objects/user-data/{user-data-id}/actions/resend-confirmation
+Request URL            https://pki.virgilsecurity.com/v1/user-data/{user-data-id}/actions/resend-confirmation
 Authorization          Needed
 ```
 
@@ -160,5 +160,5 @@ Response body
 
 Request sample
 ```
-curl -v -X POST https://pki.virgilsecurity.com/objects/user-data/6480ba7a-1b68-141e-b547-ef8d9adc3145/actions/resend-confirmation --data '{"guid": "a53e98e4-0197-4513-be6d-49836e406aaa"}'
+curl -v -X POST https://pki.virgilsecurity.com/v1/user-data/6480ba7a-1b68-141e-b547-ef8d9adc3145/actions/resend-confirmation --data '{"guid": "a53e98e4-0197-4513-be6d-49836e406aaa"}'
 ```

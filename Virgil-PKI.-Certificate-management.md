@@ -1,6 +1,6 @@
- * [POST /objects/public-key (ADD use-case)](#post-objectspublic-key-add-use-case)
- * [POST /objects/public-key (CREATE use-case)](#post-objectspublic-key-create-use-case)
- * [GET /objects/public-key/{public-key-id}](#get-objectspublic-keypublic-key-id)
+ * [POST /v1/public-key (ADD use-case)](#post-objectspublic-key-add-use-case)
+ * [POST /v1/public-key (CREATE use-case)](#post-objectspublic-key-create-use-case)
+ * [GET /v1/public-key/{public-key-id}](#get-objectspublic-keypublic-key-id)
 
 Create **`Public Key`** endpoint has two different use-cases:
 * **`ADD`**. Creates **`Public Key`** for **`Account`** specified by **account_id** parameter. The authorization is **NEEDED** and **account_id** parameter required.
@@ -8,11 +8,11 @@ Create **`Public Key`** endpoint has two different use-cases:
 
 **user_data** parameter is optional when **`Public Key`** get created.
 
-##POST /objects/public-key (ADD use-case)
+##POST /v1/public-key (ADD use-case)
 Request info
 ```
 HTTP Request method    POST
-Request URL            https://pki.virgilsecurity.com/objects/public-key
+Request URL            https://pki.virgilsecurity.com/v1/public-key
 Authorization          Needed
 Parameters             public_key - base64 encoded public key string
 ```
@@ -52,14 +52,14 @@ Response body
 
 Request sample
 ```
-curl -v -X POST https://pki.virgilsecurity.com/objects/public-key --data '{"account_id": "30a7e1b3-e763-4789-a54d-fcc53dcf973a", "public_key" : "BASE64-ENCODED-STRING", "guid": "a53e98e4-0197-4513-be6d-49836e406aaa"}'
+curl -v -X POST https://pki.virgilsecurity.com/v1/public-key --data '{"account_id": "30a7e1b3-e763-4789-a54d-fcc53dcf973a", "public_key" : "BASE64-ENCODED-STRING", "guid": "a53e98e4-0197-4513-be6d-49836e406aaa"}'
 ```
 
-##POST /objects/public-key (CREATE use-case)
+##POST /v1/public-key (CREATE use-case)
 Request info
 ```
 HTTP Request method    POST
-Request URL            https://pki.virgilsecurity.com/objects/public-key
+Request URL            https://pki.virgilsecurity.com/v1/public-key
 Authorization          Not Needed
 ```
 
@@ -97,16 +97,16 @@ Response body
 
 Request sample
 ```
-curl -v -X POST https://pki.virgilsecurity.com/objects/public-key --data '{"public_key" : "BASE64-ENCODED-STRING", "guid": "a53e98e4-0197-4513-be6d-49836e406aaa"}'
+curl -v -X POST https://pki.virgilsecurity.com/v1/public-key --data '{"public_key" : "BASE64-ENCODED-STRING", "guid": "a53e98e4-0197-4513-be6d-49836e406aaa"}'
 ```
 
-##GET /objects/public-key/{public-key-id}
+##GET /v1/public-key/{public-key-id}
 Retrieve the information on **`Public Key`** including all nested **`UserData`** items.
 
 Request info
 ```
 HTTP Request method    GET
-Request URL            https://pki.virgilsecurity.com/objects/public-key/{public-key-id}
+Request URL            https://pki.virgilsecurity.com/v1/public-key/{public-key-id}
 Authorization          Not needed
 ```
 
@@ -142,5 +142,5 @@ Response body
 
 Request sample
 ```
-curl -v -X GET https://pki.virgilsecurity.com/objects/public-key/6480ba7a-1b68-141e-b547-ef8d9adc3145
+curl -v -X GET https://pki.virgilsecurity.com/v1/public-key/6480ba7a-1b68-141e-b547-ef8d9adc3145
 ```
